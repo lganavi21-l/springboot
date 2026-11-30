@@ -1,0 +1,178 @@
+/* Marriage Hall Booking System
+   Palette: peacock #0E3B43, brass #E5A13A, linen #F2F4F1, ink #17262B */
+:root {
+    --peacock: #0E3B43;
+    --peacock-soft: #17525C;
+    --brass: #E5A13A;
+    --brass-dark: #C8862A;
+    --linen: #F2F4F1;
+    --paper: #FFFFFF;
+    --ink: #17262B;
+    --muted: #5D6D72;
+    --line: #D9DFDC;
+    --font-display: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-body: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--linen);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.5;
+}
+
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; letter-spacing: -0.01em; }
+
+.app { display: grid; grid-template-columns: 270px 1fr; min-height: 100vh; }
+
+/* ---------- Sidebar ---------- */
+.rail {
+    background: var(--peacock);
+    color: #E9F0EE;
+    padding: 28px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-name { font-weight: 600; font-size: 1.05rem; line-height: 1.25; }
+.rail-nav { display: flex; flex-direction: column; gap: 4px; }
+.rail-link {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    border-left: 3px solid transparent;
+    color: #C9D8D5;
+    text-align: left;
+    padding: 10px 12px;
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 0 6px 6px 0;
+}
+.rail-link:hover { background: rgba(255, 255, 255, 0.07); color: #fff; }
+.rail-link.active { border-left-color: var(--brass); background: rgba(255, 255, 255, 0.1); color: #fff; }
+.rail-link:focus-visible, .btn:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
+.rail-foot { margin-top: auto; font-size: 0.85rem; color: #9FB6B2; }
+
+/* ---------- Stage ---------- */
+.stage { padding: 32px clamp(16px, 4vw, 48px) 56px; min-width: 0; }
+.stage-head { margin-bottom: 24px; }
+.stage-head h1 { font-size: clamp(1.5rem, 2.4vw, 1.9rem); }
+.stage-sub { margin: 4px 0 0; color: var(--muted); max-width: 60ch; }
+
+/* ---------- Ledger strip (summary cards) ---------- */
+.ledger {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--brass);
+    border-radius: 4px;
+}
+.ledger-item { padding: 18px 22px; display: flex; flex-direction: column; gap: 6px; }
+.ledger-item + .ledger-item { border-left: 1px solid var(--line); }
+.ledger-label { color: var(--muted); font-size: 0.92rem; display: flex; align-items: center; gap: 8px; }
+.ledger-value { font-weight: 600; font-size: 2rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.ledger-note { margin: 10px 2px 24px; color: var(--muted); font-size: 0.95rem; }
+.ledger-note strong { color: var(--ink); }
+
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.dot-confirmed { background: #198754; }
+.dot-pending { background: #FFC107; }
+.dot-cancelled { background: #DC3545; }
+
+/* ---------- Panels ---------- */
+.panel {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 22px;
+    margin-bottom: 24px;
+}
+.panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+.panel-head h2 { font-size: 1.1rem; }
+.filter-title { font-size: 0.98rem; margin-bottom: 12px; }
+
+.id-search { display: flex; gap: 8px; align-items: center; }
+.id-search .form-control { width: 130px; }
+
+.edit-flag {
+    background: #FDF1DC;
+    border: 1px solid var(--brass);
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+.form-label { font-weight: 600; font-size: 0.92rem; }
+.form-control:focus, .form-select:focus {
+    border-color: var(--peacock-soft);
+    box-shadow: 0 0 0 0.2rem rgba(23, 82, 92, 0.2);
+}
+.form-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+/* ---------- Buttons ---------- */
+.btn-brass { background: var(--brass); border-color: var(--brass); color: #1E1608; font-weight: 600; }
+.btn-brass:hover { background: var(--brass-dark); border-color: var(--brass-dark); color: #1E1608; }
+.btn-ink { background: var(--peacock); border-color: var(--peacock); color: #fff; }
+.btn-ink:hover { background: var(--peacock-soft); border-color: var(--peacock-soft); color: #fff; }
+
+/* ---------- Tables ---------- */
+.table { margin-bottom: 0; }
+.table thead th {
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-weight: 600;
+    border-bottom: 2px solid var(--line);
+    white-space: nowrap;
+}
+.table td { vertical-align: middle; }
+.table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.row-actions { display: flex; gap: 6px; flex-wrap: nowrap; }
+.empty-state {
+    border: 1px dashed var(--line);
+    border-radius: 4px;
+    padding: 28px;
+    text-align: center;
+    color: var(--muted);
+}
+
+/* ---------- Availability result ---------- */
+.avail-result { border-left: 6px solid; border-radius: 4px; padding: 16px 18px; background: #F8FAF9; }
+.avail-result.ok { border-color: #198754; }
+.avail-result.booked { border-color: #DC3545; }
+.avail-result h3 { font-size: 1.15rem; margin-bottom: 4px; }
+
+/* ---------- Toasts ---------- */
+.toast-stack { position: fixed; right: 16px; bottom: 16px; z-index: 1080; display: flex; flex-direction: column; gap: 8px; max-width: min(380px, calc(100vw - 32px)); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 991.98px) {
+    .app { grid-template-columns: 1fr; }
+    .rail { position: static; height: auto; padding: 16px; gap: 12px; }
+    .rail-nav { flex-direction: row; overflow-x: auto; gap: 6px; }
+    .rail-link { border-left: 0; border-bottom: 3px solid transparent; border-radius: 6px 6px 0 0; white-space: nowrap; }
+    .rail-link.active { border-bottom-color: var(--brass); }
+    .rail-foot { display: none; }
+    .ledger { grid-template-columns: repeat(2, 1fr); }
+    .ledger-item:nth-child(3) { border-left: 0; }
+    .ledger-item:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+}
